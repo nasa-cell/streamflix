@@ -37,7 +37,8 @@ html { overflow-x: clip; }
 a { color: var(--c3); }
 img { display: block; max-width: 100%; }
 .oculto { display: none !important; }
-.contenedor { width: min(1240px, 100%); margin: 0 auto; padding: 0 16px; }
+/* Ancho completo en PC: sin franjas vacías a los lados en pantallas grandes */
+.contenedor { width: 100%; margin: 0 auto; padding: 0 clamp(16px, 3vw, 64px); }
 main.contenedor { padding-bottom: 50px; }
 
 /* ===== Aparecer suave ===== */
@@ -374,7 +375,6 @@ textarea.entrada { height: auto; min-height: 90px; padding: 12px 14px; resize: v
   .detalle > div:first-child { position: sticky; top: 90px; align-self: start; }
 }
 @media (min-width: 1600px) {
-  .contenedor { width: min(1560px, 94vw); }
   .detalle { grid-template-columns: 360px 1fr; }
   .perfil { width: 170px; }
   .perfil .avatar { width: 170px; height: 170px; font-size: 76px; }
