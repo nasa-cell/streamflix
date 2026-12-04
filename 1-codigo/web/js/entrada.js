@@ -21,12 +21,19 @@
   botonSonido.addEventListener("click", e => { e.stopPropagation(); Sonido.cambiar(); pintar(); });
 
   const forma = innerHeight > innerWidth ? "v" : "h";
-  video.innerHTML = `<source src="${medio(`video/entrada-${forma}.webm`)}" type="video/webm"><source src="${medio(`video/entrada-${forma}.mp4`)}" type="video/mp4">`;
+  // MP4 (H.264) primero: en algunas PC la tarjeta de video falla con el WebM (VP9)
+  // y el video se traba en el primer cuadro o se pinta solo la mitad.
+  video.innerHTML = `<source src="${medio(`video/entrada-${forma}.mp4`)}" type="video/mp4">`;
   video.load();
   // Copia ampliada y difuminada detrás, para rellenar los lados cuando el video no llena la pantalla.
+  // Solo se descarga si hace falta, para no bajar el mismo video dos veces.
   const fondoVideo = document.getElementById("video-fondo");
-  fondoVideo.innerHTML = video.innerHTML;
-  fondoVideo.load();
+  fondoVideo.preload = "none";
+  const cargarFondo = () => {
+    if (fondoVideo.hidden || fondoVideo.childElementCount) return;
+    fondoVideo.innerHTML = video.innerHTML;
+    fondoVideo.load();
+  };
   // Si la pantalla tiene otra forma que el video, se muestra completo para no cortar el logo.
   const ajustarVideo = () => {
     const pantalla = innerWidth / innerHeight, delVideo = forma === "v" ? 9 / 16 : 16 / 9;
@@ -37,6 +44,8 @@
     video.style.objectFit = llena ? "cover" : "contain";
     video.style.objectPosition = forma === "h" ? "50% 35%" : "50% 50%";
     fondoVideo.hidden = llena;
+    cargarFondo();
+    if (empezo && !llena && fondoVideo.paused) { fondoVideo.currentTime = video.currentTime; fondoVideo.play().catch(() => {}); }
   };
   ajustarVideo();
   addEventListener("resize", ajustarVideo);
@@ -58,6 +67,10 @@
     video.muted = !Sonido.activo;
     escena.classList.add("con-video");
     video.play().then(() => { if (!fondoVideo.hidden) fondoVideo.play().catch(() => {}); }).catch(animacionDeAntes);
+    // Si el video sigue quieto a los 6 s (internet lento o falla al leerlo), sigue la animación de antes.
+    setTimeout(() => {
+      if (video.currentTime < 0.3 && escena.classList.contains("con-video")) { video.pause(); fondoVideo.pause(); animacionDeAntes(); }
+    }, 6000);
   }
 
   video.addEventListener("ended", irse);
