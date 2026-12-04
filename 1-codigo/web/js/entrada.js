@@ -31,9 +31,11 @@
   const ajustarVideo = () => {
     const pantalla = innerWidth / innerHeight, delVideo = forma === "v" ? 9 / 16 : 16 / 9;
     const diferencia = pantalla / delVideo;
-    const tope = forma === "h" ? 1.25 : 1.16;
+    // Hasta 1.45 en PC: llena pantallas anchas (barra de favoritos, 21:9) sin cortar el logo de arriba.
+    const tope = forma === "h" ? 1.45 : 1.16;
     const llena = diferencia > 0.86 && diferencia < tope;
     video.style.objectFit = llena ? "cover" : "contain";
+    video.style.objectPosition = forma === "h" ? "50% 35%" : "50% 50%";
     fondoVideo.hidden = llena;
   };
   ajustarVideo();
