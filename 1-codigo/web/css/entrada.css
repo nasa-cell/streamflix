@@ -1,6 +1,7 @@
 /* Entrada animada E3 · Play */
 body.entrada { display: grid; place-items: center; height: 100vh; overflow: hidden; background: #05051a; cursor: pointer; }
-.escena { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+/* Fija a toda la ventana: si una extensión del navegador agrega algo al body, la escena no se parte a la mitad */
+.escena { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
 .estrellas-fondo i { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; opacity: .5; animation: titila 2.4s infinite alternate; }
 @keyframes titila { to { opacity: .08; } }
 
