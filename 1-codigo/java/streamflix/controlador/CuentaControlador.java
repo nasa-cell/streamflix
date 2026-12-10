@@ -3,6 +3,7 @@ package streamflix.controlador;
 import com.sun.net.httpserver.HttpExchange;
 import java.util.Map;
 import streamflix.modelo.Usuario;
+import streamflix.servicio.AdminServicio;
 import streamflix.servicio.CuentaServicio;
 import streamflix.servicio.ErrorUsuario;
 import streamflix.servicio.GestorSesiones;
@@ -25,6 +26,12 @@ public class CuentaControlador extends Controlador {
             case "/ingresar" -> {
                 exigirMetodo(ex, "POST");
                 Map<String, Object> d = leerJson(ex);
+                if (String.valueOf(d.getOrDefault("login", "")).trim().equalsIgnoreCase(AdminServicio.USUARIO)) {
+                    AdminServicio.ingresar(String.valueOf(d.getOrDefault("clave", "")));
+                    ex.getResponseHeaders().add("Set-Cookie", COOKIE + "=" + GestorSesiones.abrirAdmin() + "; Path=/; HttpOnly; SameSite=Lax");
+                    ok(ex, "admin", true);
+                    return;
+                }
                 Usuario u = cuentas.ingresar(String.valueOf(d.getOrDefault("login", "")), String.valueOf(d.getOrDefault("clave", "")));
                 abrirSesion(ex, u);
                 ok(ex, "usuario", u);
@@ -58,6 +65,8 @@ public class CuentaControlador extends Controlador {
                 Sesion s = GestorSesiones.buscar(token(ex));
                 if (s == null) {
                     ok(ex, "conectado", false);
+                } else if (s.isAdmin()) {
+                    ok(ex, "conectado", true, "admin", true);
                 } else {
                     ok(ex, "conectado", true, "usuario", cuentas.obtener(s.getUsuarioId()), "perfilId", s.getPerfilId());
                 }

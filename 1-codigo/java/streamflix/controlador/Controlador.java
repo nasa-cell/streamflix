@@ -125,6 +125,8 @@ public abstract class Controlador implements HttpHandler {
     protected Sesion sesion(HttpExchange ex) {
         Sesion s = GestorSesiones.buscar(token(ex));
         if (s == null) throw new ErrorUsuario("Tu sesión terminó o no has ingresado. Vuelve a ingresar.", "sesion", 401);
+        if (s.isAdmin() && !(this instanceof AdminControlador))
+            throw new ErrorUsuario("El administrador solo usa el panel admin (admin.html).", "sesion", 403);
         return s;
     }
 

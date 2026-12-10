@@ -16,6 +16,13 @@ public final class GestorSesiones {
         return token;
     }
 
+    /** Sesión del administrador: no pertenece a ninguna cuenta de usuario. */
+    public static String abrirAdmin() {
+        String token = Cifrado.token();
+        SESIONES.put(token, new Sesion(0, true));
+        return token;
+    }
+
     public static Sesion buscar(String token) {
         return token == null ? null : SESIONES.get(token);
     }

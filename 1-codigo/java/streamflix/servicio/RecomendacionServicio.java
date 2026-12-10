@@ -164,6 +164,23 @@ public class RecomendacionServicio {
                         "promedio", Math.round(promedio * 10) / 10.0, "horas", Math.round(minutos / 60.0)));
     }
 
+    /** Lo que la IA le recomienda a un perfil, con las preguntas del árbol que llevaron a cada título (panel admin). */
+    public List<Map<String, Object>> paraAdmin(Perfil perfil, int cuantas) throws SQLException {
+        Contexto cx = contexto();
+        Set<Integer> vistas = vistaDAO.dePerfil(perfil.id());
+        ArbolDecision arbol = cx.hibrido().arbolDe(perfil.id());
+        List<Map<String, Object>> r = new ArrayList<>();
+        for (Recomendacion rec : cx.hibrido().recomendar(perfil.id(), cx.peliculas().values(), vistas, perfil.infantil(), cuantas, cx.nombres())) {
+            Map<String, Object> m = rec.aMapa();
+            Map<String, String> atributos = streamflix.ia.Caracteristicas.de(rec.pelicula());
+            m.put("pasos", arbol.pasos(atributos));
+            m.put("probabilidadArbol", Math.round(arbol.predecir(atributos) * 100));
+            m.put("perfilId", perfil.id());
+            r.add(m);
+        }
+        return r;
+    }
+
     /** Validación cruzada de 5 partes. Se calcula una vez y se guarda; "recalcular" la vuelve a correr.
      *  Si dos personas la piden a la vez, la segunda espera y recibe el mismo resultado. */
     public synchronized Map<String, Object> metricas(boolean recalcular) throws SQLException {

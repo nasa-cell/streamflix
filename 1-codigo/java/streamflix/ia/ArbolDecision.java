@@ -96,6 +96,21 @@ public class ArbolDecision {
         camino(nodo.getRamas().get(si ? SI : NO), atributos, pasos);
     }
 
+    /** Las preguntas del camino como datos (pregunta, valor y respuesta Sí/No), para dibujarlas en el panel. */
+    public List<Map<String, Object>> pasos(Map<String, String> atributos) {
+        List<Map<String, Object>> lista = new ArrayList<>();
+        if (raiz != null) pasos(raiz, atributos, lista);
+        return lista;
+    }
+
+    private void pasos(NodoArbol nodo, Map<String, String> atributos, List<Map<String, Object>> lista) {
+        if (nodo.esHoja()) return;
+        boolean si = cumple(nodo, atributos);
+        String[] partes = nodo.getAtributo().split("=", 2);
+        lista.add(Json.objeto("atributo", partes[0], "valor", partes[1], "respuesta", si ? SI : NO));
+        pasos(nodo.getRamas().get(si ? SI : NO), atributos, lista);
+    }
+
     /** Cuánto aportó cada característica a las decisiones, en porcentaje. */
     public Map<String, Integer> importancia() {
         Map<String, Double> acumulado = new LinkedHashMap<>();

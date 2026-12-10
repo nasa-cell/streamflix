@@ -3,3 +3,4 @@
 1-codigo/configuracion/correo.properties
 3-pruebas/datos-reales/*.csv
 3-pruebas/datos-reales/*.zip
+1-codigo/configuracion/admin.properties

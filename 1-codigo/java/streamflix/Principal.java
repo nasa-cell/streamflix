@@ -77,6 +77,7 @@ public class Principal {
         ruta(servidor, "/api/peliculas", new PeliculaControlador(), uso);
         ruta(servidor, "/api/interaccion", new InteraccionControlador(), uso);
         ruta(servidor, "/api/recomendaciones", new RecomendacionControlador(), uso);
+        ruta(servidor, "/api/admin", new streamflix.controlador.AdminControlador(), uso);
         ruta(servidor, "/", new ArchivoControlador(), uso);
         servidor.setExecutor(Executors.newFixedThreadPool(16));
         servidor.start();

@@ -19,6 +19,8 @@ public class CuentaServicio {
         int edad = Validador.edad(datos.get("edad"));
         String clave = Validador.clave(texto(datos, "clave"));
 
+        if (usuario.equalsIgnoreCase(AdminServicio.USUARIO))
+            throw new ErrorUsuario("El usuario «admin» está reservado. Elige otro.", "usuario");
         revisarQueNoExista("usuario", usuario, "Ese usuario ya está registrado. Prueba con otro, por ejemplo " + usuario + "1.");
         revisarQueNoExista("correo", correo, "Ese Gmail ya tiene una cuenta. Si es tuyo, ingresa con él.");
         revisarQueNoExista("dni", dni, "Ese DNI ya está registrado en otra cuenta.");
@@ -30,6 +32,7 @@ public class CuentaServicio {
     }
 
     public boolean disponible(String campo, String valor) throws SQLException {
+        if (campo.equals("usuario") && valor.trim().equalsIgnoreCase(AdminServicio.USUARIO)) return false;
         return !usuarios.existe(campo, valor.trim());
     }
 

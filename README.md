@@ -25,6 +25,15 @@ Cuenta de ejemplo: **demo2025** / **Demo2025x**
 - Si olvidas la contraseña, llega un código de 6 números a tu Gmail (vale 10 minutos).
 - Las cuentas creadas antes de esta regla siguen entrando con su contraseña de siempre.
 
+## Panel de administrador
+
+- En «Ingresar» se escribe el usuario **admin** y su contraseña; entra directo a `admin.html`.
+- Muestra cuántas cuentas, perfiles, calificaciones y vistas hay, y un buscador con filtros (todos, nuevos de los últimos 7 días, activos y bloqueados).
+- De cada cuenta se ve: sus datos (nunca la contraseña), cada perfil con sus gustos, lo que vio, lo que calificó y su lista, y las películas que la IA le recomienda con su portada y las preguntas del árbol de decisión que llevaron a cada una.
+- Solo mira: no cambia ni borra nada. Tiene 4 juegos de colores cálidos (Coral, Durazno, Mango y Miel).
+- La contraseña del admin se guarda cifrada: en Render en la variable `ADMIN_CLAVE_HASH` y en la PC en `1-codigo/configuracion/admin.properties` (`clave_hash=`), que no se sube. Tras 5 intentos fallidos espera 5 minutos.
+- Nadie puede registrarse con el usuario «admin».
+
 ## Celular, tablet y PC
 
 La página se adapta a celulares desde 320 px, tablets y pantallas de PC hasta 2560 px, sin cortarse a los costados. En internet, las portadas y el video se cargan desde Cloudinary en un formato más liviano; la versión instalada los trae dentro y funciona sin internet.

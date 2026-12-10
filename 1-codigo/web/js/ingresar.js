@@ -39,6 +39,7 @@
     boton.classList.add("cargando");
     try {
       const r = await api("/cuenta/ingresar", Campos.datos(formulario));
+      if (r.admin) { location.href = "admin.html"; return; }
       sessionStorage.setItem("sf_mensaje", `¡Hola, ${r.usuario.nombreCompleto.split(" ")[0]}!`);
       location.href = "perfiles.html";
     } catch (err) {

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StreamFlix · Panel admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ff5a5f'/><path d='M40 30l32 20-32 20z' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="skin-coral">
+  <main class="vista">
+    <header class="cabeza banda">
+      <h1><span class="marca">StreamFlix</span> · Panel admin</h1>
+      <div class="der">
+        <div class="selector-skin" id="skins"><span>Colores:</span></div>
+        <button class="chip" id="salir" type="button">Salir</button>
+      </div>
+    </header>
+
+    <section class="cifras" id="cifras" aria-label="Resumen"></section>
+
+    <div class="a-cuerpo">
+      <aside class="a-lista">
+        <label class="buscador">
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="buscar" type="search" placeholder="Buscar por nombre, usuario o correo…" autocomplete="off">
+        </label>
+        <div class="selectores">
+          <label title="Nuevos = se registraron en los últimos 7 días"><span>Mostrar</span><select id="filtro"></select></label>
+          <label><span>Ordenar</span><select id="orden">
+            <option value="reciente">Más nuevos</option>
+            <option value="antiguo">Más antiguos</option>
+            <option value="nombre">Nombre A-Z</option>
+          </select></label>
+        </div>
+        <div id="lista"><div class="cargando">Cargando cuentas…</div></div>
+      </aside>
+      <section id="detalle" class="detalle"><div class="cargando">Elige una cuenta para ver su detalle.</div></section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -51,7 +51,7 @@
   addEventListener("resize", ajustarVideo);
 
   api("/cuenta/sesion").then(r => {
-    if (r.conectado) destino = r.perfilId ? "inicio.html" : "perfiles.html";
+    if (r.conectado) destino = r.admin ? "admin.html" : r.perfilId ? "inicio.html" : "perfiles.html";
   }).catch(e => mostrarError(e));
 
   function animacionDeAntes() {
